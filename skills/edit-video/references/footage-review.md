@@ -1,6 +1,6 @@
 # 审片细则与报告格式
 
-本审阅 rubric 同步服务内嵌只读审片子智能体 `review-footage` 与外部 MCP Agent 审片流程。
+本审阅 rubric 同步服务内嵌只读评审子会话（`delegate_task(role="review")`）与外部 MCP Agent 审片流程。
 
 ## 输入
 
@@ -10,7 +10,7 @@
 
 ## 步骤
 
-1. **读脚本**：读取目标集剧本（内嵌可用 `Read`，外部调 `mcp__arcreel__get_episode_script`），记录本组每个视频单元的正文（台词、画外音、动作描写）与编排时长。
+1. **读脚本**：调用 `mcp__arcreel__get_episode_script` 读取目标集剧本，记录本组每个视频单元的正文（台词、画外音、动作描写）与编排时长。
 
    完成标准：明确每个单元应当拍出的内容与编排时长。
 2. **看当前版本**：调用 `mcp__arcreel__inspect_video_units` 查看本组全部单元（不传 `version`），记下每个单元的当前版本号与 `available_versions`。结果分页返回：`pagination.has_more` 为 `true` 时，以 `pagination.next_offset` 作为 `offset` 续拉，直到本组全部单元都已返回。
